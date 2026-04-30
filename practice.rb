@@ -27,3 +27,25 @@ blockchain = [
 # Anthony's KelloggCoin balance is 2650
 
 # 👇👇👇 Your code HERE 👇👇👇
+
+wallets = {}
+
+blockchain.each do |t|
+  if wallets[t["to_user"]] == nil
+    wallets[t["to_user"]] = 0
+  end
+
+  wallets[t["to_user"]] += t["amount"]
+
+  if t["from_user"] != nil
+    if wallets[t["from_user"]] == nil
+      wallets[t["from_user"]] = 0
+    end
+    wallets[t["from_user"]] -= t["amount"]
+  end
+end
+
+wallets.each do |user, balance|
+  puts "#{user.capitalize}'s KelloggCoin balance is #{balance}"
+end
+  
